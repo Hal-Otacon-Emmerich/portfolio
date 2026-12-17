@@ -6,6 +6,10 @@ class CamelModel(BaseModel):
     model_config = ConfigDict(alias_generator=to_camel, populate_by_name=True)
 
 
+
+class ListIDs(CamelModel):
+    ids: list[str]
+
 class Localized(CamelModel):
     ru: str
     en:str

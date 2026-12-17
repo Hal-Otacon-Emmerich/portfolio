@@ -1,105 +1,162 @@
-import sqlite3
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Depends, status
+from sqlalchemy import select, func
+from sqlalchemy.orm import Session, selectinload
+from database import get_db
 
-from data import STACK, PROFILE, EXPERIENCE, PROJECTS
-from schemas import StackGroup, Profile, Experience, ProjectSummary, ProjectRecord, ProjectDetail
+from data import PROFILE, EXPERIENCE, PROJECTS
+import models
+import schemas
+
 app = FastAPI(title="Portfolio API")
 
-def connect_db():
-    conn = sqlite3.connect("portfolio.db")
-    conn.execute("PRAGMA foreign_keys = 1")
-    conn.row_factory = sqlite3.Row
-    return conn
+def to_schema(item: models.StackGroup) -> schemas.StackGroup:
+    return schemas.StackGroup(
+            id=item.id,
+            category=item.category,
+            lines=[line.stack for line in item.lines]
+        )
 
 @app.get("/api/health")
 def health():
     return {"status": "ok"}
 
 @app.get("/api/stack")
-def get_stack_group() -> list[StackGroup]:
-    """Get Stack list"""
-    db = connect_db()
-    try:
-        stacks = db.execute("""
-            SELECT stack_groups.id, stack_groups.category, stack_groups.position, stack_lines.stack 
-            FROM stack_groups
-            LEFT JOIN stack_lines ON group_id = id
-            ORDER BY stack_groups.position, stack_lines.position ASC; 
-        """).fetchall()
-
-        groups = {}
-        for row in stacks:
-            if row["id"] not in groups:
-                groups[row["id"]] = {
-                    "id": row["id"],
-                    "category": row["category"],
-                    "position": row["position"],
-                    "lines": []
-                }
-            if row["stack"] is not None:
-                groups[row["id"]]["lines"].append(row["stack"])
-        return list(groups.values())
-    finally:
-        db.close()
+def get_stack_group(db: Session = Depends(get_db)) -> list[schemas.StackGroup]:
+    group = db.scalars(
+            select(models.StackGroup)
+            .options(selectinload(models.StackGroup.lines))
+            .order_by(models.StackGroup.position)
+        ).all()
+    return [to_schema(g) for g in group]
 
 @app.get("/api/stack/{group_id}")
-def get_stack(group_id: str) -> StackGroup:
-    """Get stack by id"""
-    db = connect_db()
+def get_stack(group_id: str, db: Session = Depends(get_db)) -> schemas.StackGroup:
+    group = db.get(models.StackGroup, group_id)
 
-    try:
-        stack = db.execute(
-            """
-                SELECT stack_groups.id, stack_groups.category, stack_groups.position, stack_lines.stack
-                FROM stack_groups
-                LEFT JOIN stack_lines ON group_id = id 
-                WHERE stack_groups.id = ?
-                ORDER BY stack_groups.position, stack_lines.position ASC;
-            """, (group_id,)
-        ).fetchall()
+    if group is None:
+        raise HTTPException(status_code=404, detail="Group is not found")
+    
+    return to_schema(group)
 
-        if not stack:
-            raise HTTPException(status_code=404, detail="Stack group not found")
+# admin get
+@app.get("/api/admin/stack")
+def get_admin_stack_group(db: Session = Depends(get_db)) -> list[schemas.StackGroup]:
+    return get_stack_group(db)
+
+@app.get("/api/admin/stack/{group_id}")
+def get_admin_stack(group_id: str, db: Session = Depends(get_db)) -> schemas.StackGroup:
+    return get_stack(group_id, db)
+
+# admin post
+@app.post("/api/admin/stack", status_code=201)
+def post_admin_stack(body: schemas.StackGroup, db: Session = Depends(get_db)) -> schemas.StackGroup:
+    get_group = db.get(models.StackGroup, body.id)
+
+    if get_group is not None:
+        raise HTTPException(status_code=409, detail="ID is taken.")
+
+    group_count = db.scalar(select(func.max(models.StackGroup.position)))
+
+    group = models.StackGroup(
+        id=body.id,
+        category=body.category,
+        position=group_count + 1 if group_count is not None else 0,
+        lines=[
+            models.StackLine(
+                position=line_position,
+                stack=line
+            )
+            for line_position, line in enumerate(body.lines)
+        ]
+    )
+
+    db.add(group)
+    db.commit()
+    return to_schema(group)
+
+@app.put("/api/admin/stack/order")
+def set_stack_position(body: schemas.ListIDs, db: Session = Depends(get_db)) -> list[schemas.StackGroup]:
+    stack_ids = db.scalars(select(models.StackGroup.id)).all()
+    set_new_order = set(body.ids)
+    set_old_order = set(stack_ids)
+
+    if set_old_order != set_new_order or len(body.ids) != len(stack_ids):
+        raise HTTPException(status_code=400, detail="Invalid ID group.")
+
+    for position, stack_id in enumerate(body.ids):
+        stack = db.get(models.StackGroup, stack_id)
+        stack.position = position
+    db.commit()
+    return get_stack_group(db)
         
-        return {
-            "id": stack[0]["id"],
-            "category": stack[0]["category"],
-            "position": stack[0]["position"],
-            "lines": [row["stack"] for row in stack if row["stack"] is not None]
-        }
-    finally:
-        db.close()
+@app.put("/api/admin/stack/{group_id}")
+def set_stack_postion_group(body: schemas.StackGroup, group_id: str, db: Session = Depends(get_db)) -> schemas.StackGroup:
+    group = db.scalar(
+        select(models.StackGroup)
+        .options(selectinload(models.StackGroup.lines))
+        .where(models.StackGroup.id == group_id)
+    )
+
+    if group is None:
+        raise HTTPException(status_code=404, detail="Group not found.")
+
+    if group_id != body.id:
+        find_duplicate = db.get(models.StackGroup, body.id)
+        if find_duplicate is not None:
+            raise HTTPException(status_code=409, detail="ID is taken.")
+    
+    group.id = body.id
+    group.category = body.category
+    group.lines=[
+        models.StackLine(
+            position=line_position,
+            stack=line
+        )
+        for line_position, line in enumerate(body.lines)
+    ]
+
+    db.commit()
+    return to_schema(group)
+    
+@app.delete("/api/admin/stack/{group_id}", status_code=204)
+def delete_stack_group(group_id: str, db: Session = Depends(get_db)) -> None:
+    group = db.get(models.StackGroup, group_id)
+    if group is None:
+        raise HTTPException(status_code=404, detail="Group not found.")
+    db.delete(group)
+    db.commit()
+
 
 @app.get("/api/profile")
-def get_profile() -> Profile:
+def get_profile() -> schemas.Profile:
     return PROFILE
 
 @app.get("/api/experience")
-def get_experience() -> list[Experience]:
+def get_experience() -> list[schemas.Experience]:
     return EXPERIENCE
 
 @app.get("/api/projects")
-def get_projects() -> list[ProjectSummary]:
+def get_projects() -> list[schemas.ProjectSummary]:
     result = []
     for raw in PROJECTS:
-        record = ProjectRecord.model_validate(raw)
+        record = schemas.ProjectRecord.model_validate(raw)
         fields = record.model_dump(exclude={"detail"})
-        summary = ProjectSummary(**fields, has_detail=record.detail is not None)
+        summary = schemas.ProjectSummary(**fields, has_detail=record.detail is not None)
         result.append(summary)
     return result
 
 @app.get("/api/projects/{slug}")
-def get_project(slug: str) -> ProjectDetail:
+def get_project(slug: str) -> schemas.ProjectDetail:
     result = [project for project in PROJECTS if project["slug"] == slug]
     if not result:
         raise HTTPException(status_code=404, detail="Project not found")
 
     raw = result[0]
-    record = ProjectRecord.model_validate(raw)
+    record = schemas.ProjectRecord.model_validate(raw)
 
     if record.detail is None:
         raise HTTPException(status_code=404, detail="Project not found")
     
     card = record.model_dump(exclude={"detail"})
     schema = record.detail.model_dump()
-    return ProjectDetail(**card, **schema, has_detail=True)
+    return schemas.ProjectDetail(**card, **schema, has_detail=True)
