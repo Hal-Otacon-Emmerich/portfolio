@@ -6,7 +6,7 @@ from database import get_db
 from typing import Annotated
 from fastapi.security import OAuth2PasswordRequestForm
 from config import settings
-from security import verify_password, create_access_token, TOKEN_LIFETIME_SECONDS
+from security import verify_password, create_access_token, get_current_user, TOKEN_LIFETIME_SECONDS
 
 from data import PROFILE, EXPERIENCE, PROJECTS
 import models
@@ -177,3 +177,7 @@ def login(form: Annotated[OAuth2PasswordRequestForm, Depends()]) -> schemas.Toke
             expires_in=TOKEN_LIFETIME_SECONDS
         )
     raise HTTPException(status_code=401, detail="Login or password are incorrect!")
+
+@app.get("/api/auth/me")
+def get_me(username: Annotated[str, Depends(get_current_user)]) -> schemas.User:
+    return schemas.User(username=username)
