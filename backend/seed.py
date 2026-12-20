@@ -15,10 +15,10 @@ def seed():
                 position=position,
                 lines=[
                     models.StackLine(
-                        stack=stack,
+                        name=name,
                         position=stack_position,
                     )
-                    for stack_position, stack in enumerate(item["lines"])
+                    for stack_position, name in enumerate(item["lines"])
                 ],
             )
             db.add(group)

@@ -13,7 +13,7 @@ def to_schema(item: models.StackGroup) -> schemas.StackGroup:
     return schemas.StackGroup(
             id=item.id,
             category=item.category,
-            lines=[line.stack for line in item.lines]
+            lines=[line.name for line in item.lines]
         )
 
 @app.get("/api/health")
@@ -64,9 +64,9 @@ def post_admin_stack(body: schemas.StackGroup, db: Session = Depends(get_db)) ->
         lines=[
             models.StackLine(
                 position=line_position,
-                stack=line
+                name=name
             )
-            for line_position, line in enumerate(body.lines)
+            for line_position, name in enumerate(body.lines)
         ]
     )
 
@@ -110,9 +110,9 @@ def set_stack_postion_group(body: schemas.StackGroup, group_id: str, db: Session
     group.lines=[
         models.StackLine(
             position=line_position,
-            stack=line
+            name=name
         )
-        for line_position, line in enumerate(body.lines)
+        for line_position, name in enumerate(body.lines)
     ]
 
     db.commit()

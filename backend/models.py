@@ -20,6 +20,6 @@ class StackLine(Base):
     
     id: Mapped[int] = mapped_column(primary_key=True)
     group_id: Mapped[str] = mapped_column(ForeignKey("stack_groups.id", ondelete="CASCADE", onupdate="CASCADE"))
-    stack: Mapped[str]
+    name: Mapped[str]
     position: Mapped[int]
     group: Mapped["StackGroup"] = relationship(back_populates="lines")
