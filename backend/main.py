@@ -1,10 +1,12 @@
-from fastapi import FastAPI, HTTPException, Depends, status
+from typing import Annotated
+
+from fastapi import FastAPI, HTTPException, Depends, status, APIRouter
+from fastapi.security import OAuth2PasswordRequestForm
+
 from sqlalchemy import select, func
 from sqlalchemy.orm import Session, selectinload
 from database import get_db
 
-from typing import Annotated
-from fastapi.security import OAuth2PasswordRequestForm
 from config import settings
 from security import verify_password, create_access_token, get_current_user, TOKEN_LIFETIME_SECONDS
 
@@ -13,6 +15,11 @@ import models
 import schemas
 
 app = FastAPI(title="Portfolio API")
+
+admin_router = APIRouter(
+    prefix="/api/admin",
+    dependencies=[Depends(get_current_user)]
+)
 
 def to_schema(item: models.StackGroup) -> schemas.StackGroup:
     return schemas.StackGroup(
@@ -44,16 +51,16 @@ def get_stack(group_id: str, db: Session = Depends(get_db)) -> schemas.StackGrou
     return to_schema(group)
 
 # admin get
-@app.get("/api/admin/stack")
+@admin_router.get("/stack")
 def get_admin_stack_group(db: Session = Depends(get_db)) -> list[schemas.StackGroup]:
     return get_stack_group(db)
 
-@app.get("/api/admin/stack/{group_id}")
+@admin_router.get("/stack/{group_id}")
 def get_admin_stack(group_id: str, db: Session = Depends(get_db)) -> schemas.StackGroup:
     return get_stack(group_id, db)
 
 # admin post
-@app.post("/api/admin/stack", status_code=201)
+@admin_router.post("/stack", status_code=201)
 def post_admin_stack(body: schemas.StackGroup, db: Session = Depends(get_db)) -> schemas.StackGroup:
     get_group = db.get(models.StackGroup, body.id)
 
@@ -79,7 +86,7 @@ def post_admin_stack(body: schemas.StackGroup, db: Session = Depends(get_db)) ->
     db.commit()
     return to_schema(group)
 
-@app.put("/api/admin/stack/order")
+@admin_router.put("/stack/order")
 def set_stack_position(body: schemas.ListIDs, db: Session = Depends(get_db)) -> list[schemas.StackGroup]:
     stack_ids = db.scalars(select(models.StackGroup.id)).all()
     set_new_order = set(body.ids)
@@ -94,7 +101,7 @@ def set_stack_position(body: schemas.ListIDs, db: Session = Depends(get_db)) -> 
     db.commit()
     return get_stack_group(db)
         
-@app.put("/api/admin/stack/{group_id}")
+@admin_router.put("/stack/{group_id}")
 def set_stack_postion_group(body: schemas.StackGroup, group_id: str, db: Session = Depends(get_db)) -> schemas.StackGroup:
     group = db.scalar(
         select(models.StackGroup)
@@ -123,7 +130,7 @@ def set_stack_postion_group(body: schemas.StackGroup, group_id: str, db: Session
     db.commit()
     return to_schema(group)
     
-@app.delete("/api/admin/stack/{group_id}", status_code=204)
+@admin_router.delete("/stack/{group_id}", status_code=204)
 def delete_stack_group(group_id: str, db: Session = Depends(get_db)) -> None:
     group = db.get(models.StackGroup, group_id)
     if group is None:
@@ -181,3 +188,5 @@ def login(form: Annotated[OAuth2PasswordRequestForm, Depends()]) -> schemas.Toke
 @app.get("/api/auth/me")
 def get_me(username: Annotated[str, Depends(get_current_user)]) -> schemas.User:
     return schemas.User(username=username)
+
+app.include_router(admin_router)
