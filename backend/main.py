@@ -3,6 +3,11 @@ from sqlalchemy import select, func
 from sqlalchemy.orm import Session, selectinload
 from database import get_db
 
+from typing import Annotated
+from fastapi.security import OAuth2PasswordRequestForm
+from config import settings
+from security import verify_password, create_access_token, TOKEN_LIFETIME_SECONDS
+
 from data import PROFILE, EXPERIENCE, PROJECTS
 import models
 import schemas
@@ -160,3 +165,15 @@ def get_project(slug: str) -> schemas.ProjectDetail:
     card = record.model_dump(exclude={"detail"})
     schema = record.detail.model_dump()
     return schemas.ProjectDetail(**card, **schema, has_detail=True)
+
+
+@app.post("/api/auth/login")
+def login(form: Annotated[OAuth2PasswordRequestForm, Depends()]) -> schemas.Token:
+    is_password_verified = verify_password(form.password, settings.admin_password_hash)
+    if form.username == settings.admin_username and is_password_verified:
+        return schemas.Token(
+            access_token=create_access_token(form.username),
+            token_type="bearer",
+            expires_in=TOKEN_LIFETIME_SECONDS
+        )
+    raise HTTPException(status_code=401, detail="Login or password are incorrect!")

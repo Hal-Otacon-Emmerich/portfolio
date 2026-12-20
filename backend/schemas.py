@@ -122,3 +122,8 @@ class ProjectRecord(ProjectBase):
 
 class ProjectDetail(ProjectSummary, ProjectDetailFields):
     pass
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str
+    expires_in: int
