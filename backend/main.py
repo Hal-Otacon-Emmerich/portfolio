@@ -10,7 +10,7 @@ from database import get_db
 from config import settings
 from security import verify_password, create_access_token, get_current_user, TOKEN_LIFETIME_SECONDS
 
-from data import PROFILE, EXPERIENCE, PROJECTS
+from data import PROFILE, PROJECTS
 import models
 import schemas
 
@@ -144,8 +144,13 @@ def get_profile() -> schemas.Profile:
     return PROFILE
 
 @app.get("/api/experience")
-def get_experience() -> list[schemas.Experience]:
-    return EXPERIENCE
+def get_experience(db: Session = Depends(get_db)) -> list[schemas.Experience]:
+    experience = db.scalars(
+        select(models.Experience)
+        .order_by(models.Experience.position)
+    ).all()
+
+    return [schemas.Experience.model_validate(row, from_attributes=True) for row in experience]
 
 @app.get("/api/projects")
 def get_projects() -> list[schemas.ProjectSummary]:
