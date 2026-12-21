@@ -10,9 +10,11 @@ from database import get_db
 from config import settings
 from security import verify_password, create_access_token, get_current_user, TOKEN_LIFETIME_SECONDS
 
-from data import PROFILE, PROJECTS
+from data import PROJECTS
 import models
 import schemas
+
+PROFILE_ID = 1
 
 app = FastAPI(title="Portfolio API")
 
@@ -138,10 +140,33 @@ def delete_stack_group(group_id: str, db: Session = Depends(get_db)) -> None:
     db.delete(group)
     db.commit()
 
+# PROFILE
 
 @app.get("/api/profile")
-def get_profile() -> schemas.Profile:
-    return PROFILE
+def get_profile(db: Session = Depends(get_db)) -> schemas.Profile:
+    profile = db.get(models.Profile, PROFILE_ID)
+    
+    if profile is None:
+        raise HTTPException(status_code=404, detail="Profile not found.")
+
+    return profile
+
+@admin_router.get("/profile")
+def get_profile_admin(db: Session = Depends(get_db)) -> schemas.Profile:
+    return get_profile(db)
+
+@admin_router.put("/profile")
+def edit_profile(body: schemas.Profile, db: Session = Depends(get_db)) -> schemas.Profile:
+    profile = db.get(models.Profile, PROFILE_ID)
+
+    if profile is None:
+        profile = models.Profile(id=PROFILE_ID)
+        db.add(profile)
+
+    for key, value in body.model_dump().items():
+        setattr(profile, key, value)
+    db.commit()
+    return profile
 
 # EXPERIENCE
 

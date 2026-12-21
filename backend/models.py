@@ -45,3 +45,17 @@ class Experience(Base):
     timeline: Mapped[Any] = mapped_column(JSON)
     recommendation_url: Mapped[str | None]
     verification: Mapped[str]
+
+class Profile(Base):
+    __tablename__ = "profile"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[Any] = mapped_column(JSON)
+    headline: Mapped[Any] = mapped_column(JSON)
+    status: Mapped[Any] = mapped_column(JSON)
+    location: Mapped[Any] = mapped_column(JSON)
+    primary_stack: Mapped[str]
+    secondary_stack: Mapped[str]
+    about: Mapped[Any] = mapped_column(JSON)
+    resume_url: Mapped[str]
+    contacts: Mapped[Any] = mapped_column(JSON)
