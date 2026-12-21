@@ -161,7 +161,7 @@ def get_experience_all(db: Session = Depends(get_db)) -> list[schemas.Experience
 @admin_router.get("/experience/{item_id}")
 def get_experience_by_id(item_id: str, db: Session = Depends(get_db)) -> schemas.Experience:
     experience = db.get(models.Experience, item_id)
-    if get_experience_all is None:
+    if experience is None:
         raise HTTPException(status_code=404, detail="Experience not found.")
     
     return experience
