@@ -59,3 +59,18 @@ class Profile(Base):
     about: Mapped[Any] = mapped_column(JSON)
     resume_url: Mapped[str]
     contacts: Mapped[Any] = mapped_column(JSON)
+
+class Project(Base):
+    __tablename__ = "project"
+
+    slug: Mapped[str] = mapped_column(primary_key=True)
+    position: Mapped[int]
+    code: Mapped[str]
+    number: Mapped[str]
+    status: Mapped[Any] = mapped_column(JSON)
+    variant: Mapped[str]
+    title: Mapped[Any] = mapped_column(JSON)
+    summary: Mapped[Any] = mapped_column(JSON)
+    specs: Mapped[Any] = mapped_column(JSON)
+    links: Mapped[Any] = mapped_column(JSON)
+    detail: Mapped[Any | None] = mapped_column(JSON(none_as_null=True))
