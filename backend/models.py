@@ -1,4 +1,5 @@
-from sqlalchemy import ForeignKey
+from typing import Any
+from sqlalchemy import ForeignKey, JSON
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database import Base
@@ -23,3 +24,24 @@ class StackLine(Base):
     name: Mapped[str]
     position: Mapped[int]
     group: Mapped["StackGroup"] = relationship(back_populates="lines")
+
+class Experience(Base):
+    __tablename__ = "experience"
+
+    id: Mapped[str] = mapped_column(primary_key=True)
+    position: Mapped[int]
+    period: Mapped[Any] = mapped_column(JSON)
+    role: Mapped[Any] = mapped_column(JSON)
+    company: Mapped[Any] = mapped_column(JSON)
+    summary: Mapped[Any] = mapped_column(JSON)
+    pitch: Mapped[Any] = mapped_column(JSON)
+    facts: Mapped[Any] = mapped_column(JSON)
+    stack: Mapped[Any] = mapped_column(JSON)
+    metrics: Mapped[Any] = mapped_column(JSON)
+    task: Mapped[Any] = mapped_column(JSON)
+    done: Mapped[Any] = mapped_column(JSON)
+    challenge: Mapped[Any] = mapped_column(JSON)
+    learned: Mapped[Any] = mapped_column(JSON)
+    timeline: Mapped[Any] = mapped_column(JSON)
+    recommendation_url: Mapped[str | None]
+    verification: Mapped[str]
