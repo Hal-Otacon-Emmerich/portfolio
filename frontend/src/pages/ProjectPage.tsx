@@ -170,7 +170,7 @@ function ProjectBody({ project: p }: { project: ProjectDetail }) {
               </dl>
             </div>
             <div className="spec__bottom">
-              <p>{tr(p.challenge)}</p>
+              {tr(p.challenge) && <p>{tr(p.challenge)}</p>}
               {p.repoUrl && (
                 <a href={p.repoUrl} target="_blank" rel="noopener noreferrer" className="spec__link">
                   {tr(p.repoLabel)} ↗

@@ -17,14 +17,10 @@ export function Hero({ profile }: { profile: Profile }) {
 
         <p className="hero__unit label">UNIT / DEV-01 — {tr(profile.name)}</p>
         <BoardIllustration className="hero__art" />
-        <h1 id="hero-title" className="hero__title" aria-label="Dev 01 — Full stack">
-          <span aria-hidden="true">DEV</span>
+        <h1 id="hero-title" className="hero__title" aria-label="Software Engineer">
+          <span aria-hidden="true">SOFTWARE</span>
           <span aria-hidden="true" className="hero__title-right">
-            01
-          </span>
-          <span aria-hidden="true">FULL</span>
-          <span aria-hidden="true" className="hero__title-right">
-            STACK
+            ENGINEER
           </span>
         </h1>
         <p className="hero__fig label">FIG. 01 — SBC HOST / EXPLODED VIEW · NTS</p>

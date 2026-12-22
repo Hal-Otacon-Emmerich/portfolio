@@ -11,28 +11,30 @@ import type {
 /*
  * Захардкоженные данные. Когда появится FastAPI, этот файл станет
  * образцом ответов API (и сидом для базы, если она будет).
- * Значения в квадратных скобках — заглушки, замените на свои.
  */
 
 export const profile: Profile = {
-  name: { ru: '[Ваше имя фамилия]', en: '[Your full name]' },
-  headline: {
-    ru: 'Fullstack-разработчик: от интерфейса до железа',
-    en: 'Fullstack developer: from interface to hardware',
-  },
+  name: { ru: 'Игорь Сметанин', en: 'Igor Smetanin' },
+  headline: 'Software Engineer (React, TypeScript, Node.js)',
   status: 'Open to work',
-  location: { ru: '[Ваш город] / удалённо', en: '[Your city] / remote' },
-  primaryStack: 'Python · React',
-  secondaryStack: 'FastAPI / Django / Self-hosted',
+  location: { ru: 'Москва, Россия', en: 'Moscow, Russia' },
+  primaryStack: 'React · TypeScript',
+  secondaryStack: 'Next.js / Node.js / NestJS',
   about: {
-    ru: 'Пишу интерфейсы на React и бэкенд на Python: FastAPI и Django. Помимо кода держу собственный домашний сервер на Raspberry Pi 5 — менеджер паролей, медиасервер, музыкальная библиотека и синхронизация заметок развёрнуты и поддерживаются мной.',
-    en: 'I build interfaces in React and backends in Python with FastAPI and Django. Beyond code, I run my own home server on a Raspberry Pi 5 — a password manager, media server, music library and note sync, all deployed and maintained by me.',
+    ru: 'Software Engineer с 6+ годами опыта в продуктовой разработке: FinTech, SaaS, e-commerce, IoT. Проектирую интерфейсы на React и TypeScript, микрофронтенды и UI-библиотеки, разрабатывал backend на NestJS и PostgreSQL. Фокус: производительность, real-time-функциональность и тестирование. Помимо работы пишу бэкенд на Python и держу домашний сервер на Raspberry Pi 5.',
+    en: 'Software Engineer with 6+ years of experience in product development: FinTech, SaaS, e-commerce, IoT. I design React and TypeScript interfaces, micro-frontends and UI libraries, and have built a NestJS and PostgreSQL backend. Focus: performance, real-time features and testing. Outside work I write Python backends and run a home server on a Raspberry Pi 5.',
   },
   resumeUrl: '/resume.pdf',
   contacts: [
-    { id: 'email', label: 'Email', value: '[email]', href: 'mailto:you@example.com' },
-    { id: 'github', label: 'GitHub', value: '[github]', href: 'https://github.com/' },
-    { id: 'telegram', label: 'Telegram', value: '[@telegram]', href: 'https://t.me/' },
+    { id: 'email', label: 'Email', value: 'nidken250@gmail.com', href: 'mailto:nidken250@gmail.com' },
+    { id: 'telegram', label: 'Telegram', value: '@FrontendIgor', href: 'https://t.me/FrontendIgor' },
+    { id: 'github', label: 'GitHub', value: 'Hal-Otacon-Emmerich', href: 'https://github.com/Hal-Otacon-Emmerich' },
+    {
+      id: 'linkedin',
+      label: 'LinkedIn',
+      value: 'igor-smetanin',
+      href: 'https://www.linkedin.com/in/igor-smetanin-77996b171/',
+    },
   ],
 };
 
@@ -54,8 +56,7 @@ const projectSummaries: ProjectSummary[] = [
       { label: 'Deploy', value: 'Vercel' },
     ],
     links: [
-      { kind: 'github', href: 'https://github.com/' },
-      { kind: 'demo', href: 'https://vercel.com/' },
+      { kind: 'github', href: 'https://github.com/Hal-Otacon-Emmerich/portfolio' },
     ],
     hasDetail: true,
   },
@@ -67,35 +68,38 @@ const projectSummaries: ProjectSummary[] = [
     variant: 'dark',
     title: { ru: 'Homelab на Raspberry Pi 5', en: 'Homelab on Raspberry Pi 5' },
     summary: {
-      ru: 'Домашний сервер за роутером Keenetic Giga: пароли, медиа, музыка, заметки — всё своё.',
-      en: 'A home server behind a Keenetic Giga router: passwords, media, music, notes — all self-hosted.',
+      ru: 'Домашний сервер за роутером Keenetic Giga: видео, музыка, заметки — всё своё.',
+      en: 'A home server behind a Keenetic Giga router: video, music, notes — all self-hosted.',
     },
     specs: [
       { label: 'Host', value: 'Raspberry Pi 5' },
-      { label: 'Services', value: 'Vaultwarden, Jellyfin, Navidrome, Lidarr, slskd, TorrServer' },
+      { label: 'Services', value: 'Jellyfin, Navidrome, Lidarr, slskd, TorrServer' },
       { label: 'Sync', value: 'Obsidian' },
     ],
-    links: [{ kind: 'github', href: 'https://github.com/' }],
+    links: [],
     hasDetail: true,
   },
   {
-    slug: 'project-03',
+    slug: 'sleep-timer',
     code: 'PRJ-03',
     number: '03',
-    status: { ru: '[статус]', en: '[status]' },
-    variant: 'draft',
-    title: { ru: '[Название проекта]', en: '[Project name]' },
+    status: { ru: 'Опубликован', en: 'Published' },
+    variant: 'light',
+    title: { ru: 'Sleep Timer для Noctalia Shell', en: 'Sleep Timer for Noctalia Shell' },
     summary: {
-      ru: '[Одна-две строки: какую задачу решает и что вы сделали сами.]',
-      en: '[One or two lines: what problem it solves and what you built yourself.]',
+      ru: 'Мой контрибьюшн в open source: плагин для оболочки рабочего стола Noctalia, который выключает компьютер через заданное время. Принят в каталог плагинов сообщества.',
+      en: 'My open-source contribution: a plugin for the Noctalia desktop shell that shuts the computer down after a set time. Accepted into the community plugin catalog.',
     },
     specs: [
-      { label: 'Front', value: '[—]' },
-      { label: 'Back', value: '[Django / FastAPI]' },
-      { label: 'DB', value: '[—]' },
+      { label: 'Lang', value: 'Luau, Python' },
+      { label: 'System', value: 'Linux, systemd' },
+      { label: 'Version', value: '2.3.2' },
     ],
-    links: [{ kind: 'github', href: 'https://github.com/' }],
-    hasDetail: false,
+    links: [
+      { kind: 'github', href: 'https://github.com/Hal-Otacon-Emmerich/noctalia-sleep-timer' },
+      { kind: 'demo', href: 'https://noctalia.dev/plugins/community/sleep_timer' },
+    ],
+    hasDetail: true,
   },
 ];
 
@@ -130,11 +134,8 @@ const projectDetails: ProjectDetail[] = [
       { label: 'Back', value: 'FastAPI' },
       { label: 'Deploy', value: 'Vercel' },
     ],
-    challenge: {
-      ru: '[Что было сложнее всего и как вы это решили — 1–2 строки.]',
-      en: '[What was hardest and how you solved it — 1–2 lines.]',
-    },
-    repoUrl: 'https://github.com/',
+    challenge: '',
+    repoUrl: 'https://github.com/Hal-Otacon-Emmerich/portfolio',
     repoLabel: { ru: 'Код на GitHub', en: 'Code on GitHub' },
   },
   {
@@ -148,12 +149,11 @@ const projectDetails: ProjectDetail[] = [
       { id: 'N-02', label: 'Host — Raspberry Pi 5', emphasis: true },
     ],
     modules: [
-      { id: 'S-01', category: { ru: 'Пароли', en: 'Passwords' }, name: 'Vaultwarden' },
-      { id: 'S-02', category: { ru: 'Видео', en: 'Video' }, name: 'Jellyfin' },
-      { id: 'S-03', category: { ru: 'Музыка', en: 'Music' }, name: 'Navidrome' },
-      { id: 'S-04', category: { ru: 'Библиотека', en: 'Library' }, name: 'Lidarr + slskd' },
-      { id: 'S-05', category: { ru: 'Стриминг', en: 'Streaming' }, name: 'TorrServer' },
-      { id: 'S-06', category: { ru: 'Заметки', en: 'Notes' }, name: 'Obsidian sync' },
+      { id: 'S-01', category: { ru: 'Видео', en: 'Video' }, name: 'Jellyfin' },
+      { id: 'S-02', category: { ru: 'Музыка', en: 'Music' }, name: 'Navidrome' },
+      { id: 'S-03', category: { ru: 'Библиотека', en: 'Library' }, name: 'Lidarr + slskd' },
+      { id: 'S-04', category: { ru: 'Стриминг', en: 'Streaming' }, name: 'TorrServer' },
+      { id: 'S-05', category: { ru: 'Заметки', en: 'Notes' }, name: 'Obsidian sync' },
     ],
     specCode: 'PX-02.1',
     specTitle: ['HOMELAB', 'SPEC SHEET'],
@@ -161,93 +161,231 @@ const projectDetails: ProjectDetail[] = [
       { label: 'Status', value: 'Active' },
       { label: 'Host', value: 'Raspberry Pi 5' },
       { label: 'Network', value: 'Keenetic Giga' },
-      { label: 'Services', value: '06' },
+      { label: 'Services', value: '05' },
     ],
     challenge: {
-      ru: '[Что было сложнее всего настроить и как вы это решили — 1–2 строки.]',
-      en: '[What was hardest to set up and how you solved it — 1–2 lines.]',
+      ru: 'Сложнее всего было разобраться, как всё это работает и настраивается.',
+      en: 'The hardest part was figuring out how it all works and how to configure it.',
     },
-    repoUrl: 'https://github.com/',
     repoLabel: { ru: 'Конфиги на GitHub', en: 'Configs on GitHub' },
+  },
+  {
+    ...bySlug('sleep-timer'),
+    manualTitle: ['SLEEP TIMER', 'MANUAL'],
+    alias: ['OPEN SOURCE', 'NOCTALIA', 'PLUGIN'],
+    drawingTitle: 'Plugin view 1',
+    chain: [
+      { id: 'N-00', label: 'Noctalia Shell' },
+      { id: 'N-01', label: 'Sleep Timer — Luau', emphasis: true },
+      { id: 'N-02', label: 'systemd user timer' },
+    ],
+    modules: [
+      { id: 'S-01', category: { ru: 'Виджет', en: 'Widget' }, name: 'Bar dial' },
+      { id: 'S-02', category: { ru: 'Панель', en: 'Panel' }, name: 'Draggable dial' },
+      { id: 'S-03', category: { ru: 'Плитка', en: 'Tile' }, name: 'Control Center' },
+      { id: 'S-04', category: { ru: 'Жесты', en: 'Pointer' }, name: 'Python companion' },
+    ],
+    specCode: 'PX-03.1',
+    specTitle: ['SLEEP TIMER', 'SPEC SHEET'],
+    spec: [
+      { label: 'Status', value: { ru: 'Опубликован', en: 'Published' } },
+      { label: 'Type', value: { ru: 'Контрибьюшн в open source', en: 'Open-source contribution' } },
+      { label: 'Stack', value: 'Luau, Python, systemd' },
+      { label: 'License', value: 'MIT' },
+    ],
+    challenge: {
+      ru: 'Обычные элементы панели Noctalia не сообщают о перетаскивании. Чтобы ручку циферблата можно было крутить мышью, я написал процесс-компаньон на Python: он отдаёт прозрачный пиксель через Unix-сокет, а плагин получает события указателя.',
+      en: 'Regular Noctalia panel controls do not report dragging. To make the dial knob draggable, I wrote a Python companion process that serves a transparent pixel over a Unix socket, which gives the plugin pointer events.',
+    },
+    repoUrl: 'https://github.com/Hal-Otacon-Emmerich/noctalia-sleep-timer',
+    repoLabel: { ru: 'Код на GitHub', en: 'Code on GitHub' },
   },
 ];
 
 export const stack: StackGroup[] = [
-  { id: 'A1', category: 'Frontend', lines: ['React', 'JavaScript'] },
-  { id: 'A2', category: 'Backend', lines: ['Python', 'FastAPI · Django'] },
-  { id: 'A3', category: 'Infra', lines: ['Linux · NixOS', 'Self-hosting'] },
-  { id: 'A4', category: 'Tools', lines: ['Git · GitHub', 'Vercel'] },
+  { id: 'A1', category: 'Frontend', lines: ['React · Next.js', 'TypeScript', 'Redux Toolkit', 'TanStack Query'] },
+  { id: 'A2', category: 'Backend', lines: ['Node.js · NestJS', 'GraphQL · REST', 'PostgreSQL', 'Python · FastAPI'] },
+  { id: 'A3', category: 'UI / Testing', lines: ['MUI · Ant Design', 'Storybook', 'Jest · RTL', 'Cypress'] },
+  { id: 'A4', category: 'Infra', lines: ['Docker · CI/CD', 'AWS S3', 'Webpack', 'Grafana · Loki'] },
 ];
 
-const placeholderExperience = (
-  id: string,
-  period: Experience['period'],
-  company: Experience['company'],
-): Experience => ({
-  id,
-  period,
-  role: { ru: '[Роль]', en: '[Role]' },
-  company,
-  summary: { ru: '[Результат одной строкой]', en: '[Result in one line]' },
-  pitch: {
-    ru: '[Одно предложение: чем занимается продукт и за что вы отвечали.]',
-    en: '[One sentence: what the product does and what you were responsible for.]',
-  },
-  facts: [
-    { label: { ru: 'Компания', en: 'Company' }, value: { ru: '[Название]', en: '[Name]' } },
-    { label: { ru: 'Сфера', en: 'Domain' }, value: { ru: '[Финтех / e-com / …]', en: '[Fintech / e-com / …]' } },
-    { label: { ru: 'Период', en: 'Period' }, value: period },
-    { label: { ru: 'Формат', en: 'Format' }, value: { ru: '[Офис / удалённо]', en: '[Office / remote]' } },
-    { label: { ru: 'Команда', en: 'Team' }, value: { ru: '[N разработчиков]', en: '[N developers]' } },
-  ],
-  stack: ['Python', 'FastAPI', 'React'],
-  metrics: [
-    { id: 'M-01', value: '[N%]', label: { ru: '[что улучшилось]', en: '[what improved]' } },
-    { id: 'M-02', value: '[N]', label: { ru: '[фич / эндпоинтов / релизов]', en: '[features / endpoints / releases]' } },
-    { id: 'M-03', value: '[N]', label: { ru: '[пользователей / RPS / …]', en: '[users / RPS / …]' } },
-  ],
-  task: {
-    ru: '[Какую проблему решали и почему это было важно для бизнеса.]',
-    en: '[What problem you solved and why it mattered to the business.]',
-  },
-  done: [
-    { ru: '[Действие + инструмент]', en: '[Action + tool]' },
-    { ru: '[Действие + инструмент]', en: '[Action + tool]' },
-    { ru: '[Действие + инструмент]', en: '[Action + tool]' },
-  ],
-  challenge: {
-    ru: '[Самая трудная техническая проблема и как вы её решили.]',
-    en: '[The hardest technical problem and how you solved it.]',
-  },
-  learned: {
-    ru: '[Навык или вывод, который забрали с собой.]',
-    en: '[A skill or takeaway you carried forward.]',
-  },
-  timeline: [
-    { date: { ru: '[ММ.ГГГГ]', en: '[MM.YYYY]' }, label: { ru: '[Пришёл в команду]', en: '[Joined the team]' } },
-    { date: { ru: '[ММ.ГГГГ]', en: '[MM.YYYY]' }, label: { ru: '[Первый релиз]', en: '[First release]' } },
-    { date: { ru: '[ММ.ГГГГ]', en: '[MM.YYYY]' }, label: { ru: '[Ключевое событие]', en: '[Key milestone]' } },
-    {
-      date: { ru: '[Сейчас]', en: '[Now]' },
-      label: { ru: '[Текущая зона ответственности]', en: '[Current scope]' },
-      current: true,
-    },
-  ],
-  recommendationUrl: undefined,
-  verification: `${id.replace('-', '')}-[ГОД]-DEV`,
-});
-
 export const experience: Experience[] = [
-  placeholderExperience(
-    'E-001',
-    { ru: '[ММ.ГГГГ — сейчас]', en: '[MM.YYYY — now]' },
-    { ru: '[Компания]', en: '[Company]' },
-  ),
-  placeholderExperience(
-    'E-002',
-    { ru: '[ММ.ГГГГ — ММ.ГГГГ]', en: '[MM.YYYY — MM.YYYY]' },
-    { ru: '[Компания / учёба / курс]', en: '[Company / study / course]' },
-  ),
+  {
+    id: 'E-001',
+    period: { ru: '08.2021 — сейчас', en: '08.2021 — now' },
+    role: { ru: 'Front-end разработчик', en: 'Front-end Developer' },
+    company: 'Orion Innovation',
+    summary: {
+      ru: '3 микрофронтенда для финтеха, UI-библиотека из 50+ компонентов, покрытие тестами с 40% до 85%',
+      en: '3 fintech micro-frontends, a UI library of 50+ components, test coverage from 40% to 85%',
+    },
+    pitch: {
+      ru: 'Международная IT-компания. Разрабатываю интерфейсы на React и TypeScript для финтех-, IoT- и e-commerce-продуктов.',
+      en: 'An international IT company. I build React and TypeScript interfaces for fintech, IoT and e-commerce products.',
+    },
+    facts: [
+      { label: { ru: 'Компания', en: 'Company' }, value: 'Orion Innovation' },
+      {
+        label: { ru: 'Сфера', en: 'Domain' },
+        value: { ru: 'Финтех / IoT / e-commerce', en: 'Fintech / IoT / e-commerce' },
+      },
+      { label: { ru: 'Период', en: 'Period' }, value: { ru: '08.2021 — сейчас', en: '08.2021 — now' } },
+      {
+        label: { ru: 'Город', en: 'Location' },
+        value: { ru: 'Нижний Новгород / Белград', en: 'Nizhny Novgorod / Belgrade' },
+      },
+    ],
+    stack: [
+      'React',
+      'TypeScript',
+      'Redux',
+      'WebSocket',
+      'AG Grid',
+      'Recharts',
+      'Jest',
+      'Cypress',
+      'NestJS',
+      'PostgreSQL',
+      'AWS S3',
+      'Grafana',
+    ],
+    metrics: [
+      {
+        id: 'M-01',
+        value: '85%',
+        label: { ru: 'покрытие тестами, было 40%', en: 'test coverage, up from 40%' },
+      },
+      {
+        id: 'M-02',
+        value: '−60%',
+        label: { ru: 'багов в продакшене', en: 'production bugs' },
+      },
+      {
+        id: 'M-03',
+        value: '50+',
+        label: { ru: 'компонентов в UI-библиотеке', en: 'UI library components' },
+      },
+    ],
+    task: {
+      ru: 'Развивать финтех-платформу так, чтобы команды продукта работали независимо друг от друга, а новые интерфейсы трёх продуктов собирались из общих решений.',
+      en: 'Grow a fintech platform so that product teams can work independently, and new interfaces across three products are built from shared solutions.',
+    },
+    done: [
+      {
+        ru: 'Разработал и развиваю 3 микрофронтенда на React, Redux и TypeScript.',
+        en: 'Developed and maintain 3 micro-frontends with React, Redux and TypeScript.',
+      },
+      {
+        ru: 'Спроектировал UI-библиотеку из 50+ компонентов для трёх продуктов.',
+        en: 'Designed a UI library of 50+ components shared across three products.',
+      },
+      {
+        ru: 'Реализовал управление IoT-устройствами в реальном времени через WebSocket.',
+        en: 'Built real-time IoT device management over WebSocket.',
+      },
+      {
+        ru: 'Повысил покрытие тестами с 40% до 85% (Jest, Cypress): багов в продакшене стало на 60% меньше.',
+        en: 'Raised test coverage from 40% to 85% (Jest, Cypress), cutting production bugs by 60%.',
+      },
+      {
+        ru: 'Оптимизировал рендеринг и время загрузки e-commerce приложения.',
+        en: 'Optimized rendering and load time of an e-commerce application.',
+      },
+      {
+        ru: 'Автоматизировал безопасную миграцию данных IoT-платформ в AWS S3 вместе с DevOps- и data-командами.',
+        en: 'Automated a safe data migration to AWS S3 for IoT platforms together with the DevOps and data teams.',
+      },
+    ],
+    challenge: {
+      ru: 'Для платформы колл-центра понадобился backend, а выделенного бэкенд-разработчика в команде не было. Взял сервис на NestJS и PostgreSQL на себя, проект запустили в срок.',
+      en: 'A call-center platform needed a backend, but the team had no dedicated backend engineer. I took over the NestJS and PostgreSQL service, and the project launched on schedule.',
+    },
+    learned: {
+      ru: 'Отвечать за продукт шире интерфейса: backend-сервис, тесты, миграция данных и наблюдаемость через Grafana.',
+      en: 'Owning more of the product than its interface: a backend service, tests, data migration and observability with Grafana.',
+    },
+    timeline: [
+      { date: '08.2021', label: { ru: 'Пришёл в компанию', en: 'Joined the company' } },
+      {
+        date: { ru: 'Сейчас', en: 'Now' },
+        label: { ru: 'Развиваю 3 микрофронтенда', en: 'Maintaining 3 micro-frontends' },
+        current: true,
+      },
+    ],
+    verification: 'E001-2021-DEV',
+  },
+  {
+    id: 'E-002',
+    period: '10.2020 — 08.2021',
+    role: { ru: 'Front-end разработчик', en: 'Front-end Developer' },
+    company: 'Callibri',
+    summary: {
+      ru: 'Модернизировал личный кабинет клиента: drag-and-drop формы, графики, обновление без перезагрузки',
+      en: 'Modernized the client dashboard: drag-and-drop forms, charts, updates without page reloads',
+    },
+    pitch: {
+      ru: 'SaaS-платформа сквозной аналитики маркетинга и коллтрекинга. Разрабатывал и поддерживал личный кабинет клиента.',
+      en: 'A SaaS platform for end-to-end marketing analytics and call tracking. I developed and maintained the client dashboard.',
+    },
+    facts: [
+      { label: { ru: 'Компания', en: 'Company' }, value: 'Callibri' },
+      {
+        label: { ru: 'Сфера', en: 'Domain' },
+        value: { ru: 'SaaS / аналитика маркетинга', en: 'SaaS / marketing analytics' },
+      },
+      { label: { ru: 'Период', en: 'Period' }, value: '10.2020 — 08.2021' },
+      { label: { ru: 'Город', en: 'Location' }, value: { ru: 'Екатеринбург', en: 'Yekaterinburg' } },
+    ],
+    stack: ['JavaScript (ES5)', 'jQuery', 'AJAX', 'Ruby on Rails'],
+    metrics: [
+      {
+        id: 'M-01',
+        value: '30+',
+        label: { ru: 'платформозависимых багов исправлено', en: 'environment-specific bugs fixed' },
+      },
+      {
+        id: 'M-02',
+        value: 'IE11',
+        label: { ru: 'и все остальные браузеры', en: 'and every other browser supported' },
+      },
+      {
+        id: 'M-03',
+        value: 'AJAX',
+        label: { ru: 'данные без перезагрузки страниц', en: 'data without page reloads' },
+      },
+    ],
+    task: {
+      ru: 'Поддерживать личный кабинет и обновить его легаси-интерфейс, чтобы клиентам было удобнее работать с аналитикой.',
+      en: 'Maintain the client dashboard and update its legacy interface to make analytics easier to work with.',
+    },
+    done: [
+      {
+        ru: 'Реализовал динамические формы с drag-and-drop и графики.',
+        en: 'Built dynamic drag-and-drop forms and charts.',
+      },
+      {
+        ru: 'Перевёл ключевые разделы на асинхронное обновление данных (AJAX), без перезагрузки страниц.',
+        en: 'Moved key sections to asynchronous data updates (AJAX), without page reloads.',
+      },
+      {
+        ru: 'Разрабатывал и поддерживал кабинет на JavaScript (ES5), jQuery и Ruby on Rails.',
+        en: 'Developed and maintained the dashboard with JavaScript (ES5), jQuery and Ruby on Rails.',
+      },
+    ],
+    challenge: {
+      ru: 'Интерфейс должен был стабильно работать во всех браузерах, включая IE11. Нашёл и исправил более 30 багов, которые зависели от платформы.',
+      en: 'The interface had to work reliably in every browser, including IE11. I tracked down and fixed 30+ environment-specific bugs.',
+    },
+    learned: {
+      ru: 'Обновлять легаси по частям: улучшать отдельные разделы, не переписывая весь продукт.',
+      en: 'Updating legacy code in parts: improving separate sections without rewriting the whole product.',
+    },
+    timeline: [
+      { date: '10.2020', label: { ru: 'Пришёл в компанию', en: 'Joined the company' } },
+      { date: '08.2021', label: { ru: 'Перешёл в Orion Innovation', en: 'Moved to Orion Innovation' } },
+    ],
+    verification: 'E002-2020-DEV',
+  },
 ];
 
 /* ---------- Проекты в формате хранения (как их редактирует админка) ---------- */

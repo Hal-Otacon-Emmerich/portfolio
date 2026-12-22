@@ -50,12 +50,10 @@
     z-index: 1;
     align-self: center;
     display: grid;
-    grid-template-columns: 1fr auto;
     margin-top: $space-3;
     @include display($fs-hero, $fw-black, $ls-display, 0.82);
 
     @include down($bp-sm) {
-      column-gap: 0.12em;
       font-size: 13vw;
     }
 

@@ -2,7 +2,7 @@ import type { Lang } from '../api/types';
 
 /** Тексты интерфейса. Контент (проекты, опыт) переводится в данных — см. api/mocks.ts. */
 const ru = {
-  'meta.title': 'Портфолио — Fullstack-разработчик',
+  'meta.title': 'Игорь Сметанин — Software Engineer',
 
   'nav.label': 'Разделы сайта',
   'nav.projects': 'Проекты',
@@ -76,7 +76,7 @@ const ru = {
 export type DictKey = keyof typeof ru;
 
 const en: Record<DictKey, string> = {
-  'meta.title': 'Portfolio — Fullstack developer',
+  'meta.title': 'Igor Smetanin — Software Engineer',
 
   'nav.label': 'Site sections',
   'nav.projects': 'Projects',
