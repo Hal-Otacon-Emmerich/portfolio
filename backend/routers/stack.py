@@ -50,7 +50,6 @@ def get_admin_stack_group(db: Session = Depends(get_db)) -> list[schemas.StackGr
 def get_admin_stack(group_id: str, db: Session = Depends(get_db)) -> schemas.StackGroup:
     return get_stack(group_id, db)
 
-# admin post
 @admin_router.post("/stack", status_code=201)
 def post_admin_stack(body: schemas.StackGroup, db: Session = Depends(get_db)) -> schemas.StackGroup:
     get_group = db.get(models.StackGroup, body.id)
