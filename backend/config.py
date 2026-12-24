@@ -5,5 +5,6 @@ class Settings(BaseSettings):
     admin_username: str
     admin_password_hash: str
     jwt_secret: str
+    database_url: str
 
 settings = Settings()
