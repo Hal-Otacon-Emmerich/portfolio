@@ -1,6 +1,5 @@
 GROUP = {"id": "A1", "category": "Frontend", "lines": ["React", "JavaScript"]}
 
-
 def test_public_stack_empty(client):
     r = client.get("/api/stack")
     assert r.status_code == 200
