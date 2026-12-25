@@ -1,5 +1,6 @@
 import { adminApi } from '../api/adminApi';
 import { EditorPage } from '../components/EditorPage';
+import { ResumeUpload } from '../components/ResumeUpload';
 import { Grid, Input, Rows, Section, TextInput } from '../components/fields';
 import { validateProfile } from '../lib/entities';
 
@@ -14,7 +15,7 @@ export function ProfilePage() {
       validate={validateProfile}
       viewUrl={() => '/'}
     >
-      {({ draft, set, errors }) => (
+      {({ draft, set, commit, errors }) => (
         <>
           <Section title="Кто вы" description="Отображается в шапке и на первом экране.">
             <TextInput label="Имя и фамилия" value={draft.name} onChange={(v) => set('name', v)} required error={errors.name} />
@@ -28,13 +29,13 @@ export function ProfilePage() {
               <Input label="Дополнительно" value={draft.secondaryStack} onChange={(v) => set('secondaryStack', v)} hint="FastAPI / Django / Self-hosted" />
             </Grid>
             <TextInput label="О себе" value={draft.about} onChange={(v) => set('about', v)} multiline required error={errors.about} />
-            <Input
-              label="Ссылка на резюме"
-              value={draft.resumeUrl}
-              onChange={(v) => set('resumeUrl', v)}
-              error={errors.resumeUrl}
-              hint="Файл в frontend/public (например /resume.pdf) или внешняя ссылка"
-            />
+          </Section>
+
+          <Section title="Резюме" description="PDF до 4 МБ. Новый файл появляется на сайте сразу, кнопка «Сохранить» не нужна.">
+            <Grid>
+              <ResumeUpload lang="ru" label="На русском" url={draft.resumeUrl.ru} onUploaded={(p) => commit('resumeUrl', p.resumeUrl)} />
+              <ResumeUpload lang="en" label="На английском" url={draft.resumeUrl.en} onUploaded={(p) => commit('resumeUrl', p.resumeUrl)} />
+            </Grid>
           </Section>
 
           <Section title="Контакты" description="Блок «Напишите мне» внизу страницы.">

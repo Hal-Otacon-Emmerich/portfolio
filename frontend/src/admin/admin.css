@@ -1,6 +1,15 @@
-/* Админ-панель. Использует токены и .btn из styles/base.css */
+/* Админ-панель. Использует .btn из styles/components; цвета повторяют styles/abstracts/_variables.scss */
 
 :root {
+  --paper: #e5e3df;
+  --paper-2: #efeeeb;
+  --paper-3: #f4f3f1;
+  --ink: #111111;
+  --muted: #6f6c67;
+  --orange: #ff5b14;
+  --line: rgb(17 17 17 / 22%);
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --danger: #c8231a;
   --adm-side-w: 220px;
 }
@@ -485,6 +494,21 @@ textarea.af-input {
   border-color: var(--ink);
   background: var(--ink);
   color: var(--paper);
+}
+
+.af-file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.af-file__link {
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  overflow-wrap: anywhere;
 }
 
 .af-pair {

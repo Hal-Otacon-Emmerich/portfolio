@@ -34,7 +34,8 @@ export interface Profile {
   primaryStack: string;
   secondaryStack: string;
   about: Text;
-  resumeUrl: string;
+  /** Ссылка на PDF для каждого языка сайта. */
+  resumeUrl: Localized;
   contacts: ContactLink[];
 }
 

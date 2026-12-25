@@ -19,7 +19,8 @@ interface EditorPageProps<T> {
   deleteLabel?: string;
   /** Ссылка «Открыть на сайте». */
   viewUrl?: (draft: T) => string | null;
-  children: (ctx: { draft: T; set: Setter<T>; errors: Errors }) => ReactNode;
+  /** commit — записать поле, которое сервер уже сохранил сам (например, после загрузки файла). */
+  children: (ctx: { draft: T; set: Setter<T>; commit: Setter<T>; errors: Errors }) => ReactNode;
 }
 
 /**
@@ -64,6 +65,11 @@ export function EditorPage<T>(props: EditorPageProps<T>) {
   const set: Setter<T> = useCallback((key, value) => {
     leaving.current = false;
     setDraft((d) => (d ? { ...d, [key]: value } : d));
+  }, []);
+
+  const commit: Setter<T> = useCallback((key, value) => {
+    setDraft((d) => (d ? { ...d, [key]: value } : d));
+    setOriginal((o) => JSON.stringify({ ...(JSON.parse(o) as T), [key]: value }));
   }, []);
 
   // Предупреждение при уходе со страницы с несохранёнными изменениями
@@ -177,7 +183,7 @@ export function EditorPage<T>(props: EditorPageProps<T>) {
           void handleSave();
         }}
       >
-        {props.children({ draft, set, errors })}
+        {props.children({ draft, set, commit, errors })}
 
         <div className="adm-savebar">
           <p className={`adm-savebar__status${dirty ? ' is-dirty' : ''}`} aria-live="polite">

@@ -63,7 +63,6 @@ export function validateProfile(p: Profile): Errors {
     .require('name', p.name)
     .require('headline', p.headline)
     .require('about', p.about)
-    .link('resumeUrl', p.resumeUrl)
     .unique('contacts', p.contacts.map((c) => c.id), 'id контакта');
   p.contacts.forEach((c, i) => {
     v.require(`contacts.${i}.id`, c.id).require(`contacts.${i}.label`, c.label).link(`contacts.${i}.href`, c.href);

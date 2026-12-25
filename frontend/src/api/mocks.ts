@@ -9,8 +9,8 @@ import type {
 } from './types';
 
 /*
- * Захардкоженные данные. Когда появится FastAPI, этот файл станет
- * образцом ответов API (и сидом для базы, если она будет).
+ * Захардкоженные данные: источник в мок-режиме и запасной вариант,
+ * если API недоступен. После правок в админке их стоит обновлять и здесь.
  */
 
 export const profile: Profile = {
@@ -24,7 +24,7 @@ export const profile: Profile = {
     ru: 'Software Engineer с 6+ годами опыта в продуктовой разработке: FinTech, SaaS, e-commerce, IoT. Проектирую интерфейсы на React и TypeScript, микрофронтенды и UI-библиотеки, разрабатывал backend на NestJS и PostgreSQL. Фокус: производительность, real-time-функциональность и тестирование. Помимо работы пишу бэкенд на Python и держу домашний сервер на Raspberry Pi 5.',
     en: 'Software Engineer with 6+ years of experience in product development: FinTech, SaaS, e-commerce, IoT. I design React and TypeScript interfaces, micro-frontends and UI libraries, and have built a NestJS and PostgreSQL backend. Focus: performance, real-time features and testing. Outside work I write Python backends and run a home server on a Raspberry Pi 5.',
   },
-  resumeUrl: '/resume.pdf',
+  resumeUrl: { ru: '/resume.pdf', en: '/resume.pdf' },
   contacts: [
     { id: 'email', label: 'Email', value: 'nidken250@gmail.com', href: 'mailto:nidken250@gmail.com' },
     { id: 'telegram', label: 'Telegram', value: '@FrontendIgor', href: 'https://t.me/FrontendIgor' },
