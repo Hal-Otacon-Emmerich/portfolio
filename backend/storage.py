@@ -23,6 +23,5 @@ def upload_pdf(key: str, data: bytes) -> str:
         Body=data,
         ContentType="application/pdf",
         ContentDisposition=f'attachment; filename="{key}"',
-        CacheControl="no-cache",
     )
     return f"{settings.s3_endpoint}/{settings.s3_bucket}/{key}"
