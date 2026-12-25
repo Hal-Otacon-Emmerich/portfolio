@@ -6,5 +6,6 @@ class Settings(BaseSettings):
     admin_password_hash: str
     jwt_secret: str
     database_url: str
+    sql_echo: bool = False
 
 settings = Settings()
