@@ -1,8 +1,17 @@
-
 from fastapi import FastAPI
 from routers import stack, profile, experience, projects, auth
 
+from fastapi.middleware.cors import CORSMiddleware
+from config import settings
+
 app = FastAPI(title="Portfolio API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[settings.frontend_url],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get("/api/health")
 def health():

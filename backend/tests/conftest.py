@@ -7,6 +7,7 @@ os.environ["ADMIN_USERNAME"] = TEST_USERNAME
 os.environ["ADMIN_PASSWORD_HASH"] = PasswordHash.recommended().hash(TEST_PASSWORD)
 os.environ["JWT_SECRET"] = "test-secret-not-for-production-0123456789"
 os.environ["DATABASE_URL"] = "sqlite://"
+os.environ["FRONTEND_URL"] = "https://site.test"
 
 os.environ["S3_ENDPOINT"] = "https://s3.test"
 os.environ["S3_REGION"] = "test"
