@@ -58,7 +58,7 @@ class Profile(Base):
     primary_stack: Mapped[str]
     secondary_stack: Mapped[str]
     about: Mapped[Any] = mapped_column(JSON)
-    resume_url: Mapped[str]
+    resume_url: Mapped[Any] = mapped_column(JSON)
     contacts: Mapped[Any] = mapped_column(JSON)
 
 class Project(Base):

@@ -35,7 +35,7 @@ class Profile(CamelModel):
     primary_stack: str
     secondary_stack: str
     about: Text
-    resume_url: str
+    resume_url: Localized
     contacts: list[ContactLink]
     
 class Metric(CamelModel):
