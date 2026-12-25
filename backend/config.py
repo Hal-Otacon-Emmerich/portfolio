@@ -7,5 +7,10 @@ class Settings(BaseSettings):
     jwt_secret: str
     database_url: str
     sql_echo: bool = False
+    s3_endpoint: str
+    s3_region: str
+    s3_access_key: str
+    s3_secret_key: str
+    s3_bucket: str
 
 settings = Settings()

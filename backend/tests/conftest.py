@@ -8,6 +8,12 @@ os.environ["ADMIN_PASSWORD_HASH"] = PasswordHash.recommended().hash(TEST_PASSWOR
 os.environ["JWT_SECRET"] = "test-secret-not-for-production-0123456789"
 os.environ["DATABASE_URL"] = "sqlite://"
 
+os.environ["S3_ENDPOINT"] = "https://s3.test"
+os.environ["S3_REGION"] = "test"
+os.environ["S3_ACCESS_KEY"]= "test"
+os.environ["S3_SECRET_KEY"] = "test"
+os.environ["S3_BUCKET"] = "test-bucket"
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, event

@@ -22,7 +22,7 @@ PROFILE = {'name': {'ru': 'Игорь Сметанин', 'en': 'Igor Smetanin'},
                  'and UI libraries, and have built a NestJS and PostgreSQL backend. Focus: '
                  'performance, real-time features and testing. Outside work I write Python '
                  'backends and run a home server on a Raspberry Pi 5.'},
- 'resumeUrl': '/resume.pdf',
+ 'resumeUrl': {'ru': '/resume.pdf', 'en': '/resume.pdf'},
  'contacts': [{'id': 'email',
                'label': 'Email',
                'value': 'nidken250@gmail.com',

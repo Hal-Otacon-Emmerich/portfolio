@@ -1,14 +1,17 @@
 import models
 import schemas
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, UploadFile
 
 from sqlalchemy.orm import Session
 
 from database import get_db
 from security import get_current_user
+from storage import upload_pdf
+from typing import Literal
 
 PROFILE_ID = 1
+MAX_RESUME_SIZE = 4 * 1024 * 1024
 
 router = APIRouter(prefix="/api", tags=["profile"])
 
@@ -43,3 +46,26 @@ def edit_profile(body: schemas.Profile, db: Session = Depends(get_db)) -> schema
         setattr(profile, key, value)
     db.commit()
     return profile
+
+@admin_router.post("/resume/{lang}")
+def upload_resume(
+    lang: Literal["ru", "en"],
+    file: UploadFile,
+    db: Session = Depends(get_db)
+) -> schemas.Profile:
+    profile = get_profile(db)
+    data = file.file.read()
+
+    if len(data) > MAX_RESUME_SIZE:
+        raise HTTPException(status_code=413, detail="File size is too big.")
+    if not data.startswith(b"%PDF-"):
+        raise HTTPException(status_code=415, detail="File format is wrong.")
+
+    url = upload_pdf(f"Igor_Smetanin_{lang}.pdf", data)
+    profile.resume_url = {**profile.resume_url, lang: url}
+    
+    db.commit()
+    return profile
+    
+
+    
