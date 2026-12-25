@@ -12,5 +12,6 @@ class Settings(BaseSettings):
     s3_access_key: str
     s3_secret_key: str
     s3_bucket: str
+    frontend_url: str = "http://localhost:5173"
 
 settings = Settings()
