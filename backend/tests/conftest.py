@@ -16,6 +16,7 @@ from sqlalchemy.pool import StaticPool
 
 from database import Base, get_db
 from main import app
+from rate_limit import login_limiter
 
 engine = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
 def _enable_foreign_keys(dbapi_conn, _):
@@ -54,3 +55,7 @@ def auth_header(client):
 
     json = req.json()
     return {"Authorization": f"Bearer {json["access_token"]}"}
+
+@pytest.fixture(autouse=True)
+def clean_limiter():
+    login_limiter.failures.clear()
