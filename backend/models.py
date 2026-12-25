@@ -1,8 +1,9 @@
 from typing import Any
-from sqlalchemy import ForeignKey, JSON
+from sqlalchemy import ForeignKey, JSON, DateTime
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database import Base
+from datetime import datetime
 
 class StackGroup(Base):
     __tablename__ = "stack_groups"
@@ -74,3 +75,10 @@ class Project(Base):
     specs: Mapped[Any] = mapped_column(JSON)
     links: Mapped[Any] = mapped_column(JSON)
     detail: Mapped[Any | None] = mapped_column(JSON(none_as_null=True))
+
+class LoginFailure(Base):
+    __tablename__ = "login_failures"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    ip: Mapped[str] = mapped_column(index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
