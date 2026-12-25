@@ -5,7 +5,7 @@ import { BoardIllustration } from './BoardIllustration';
 import { PlusRow } from './PlusRow';
 
 export function Hero({ profile }: { profile: Profile }) {
-  const { t, tr } = useI18n();
+  const { lang, t, tr } = useI18n();
 
   return (
     <section className="hero container" aria-labelledby="hero-title">
@@ -36,7 +36,7 @@ export function Hero({ profile }: { profile: Profile }) {
             <button type="button" className="btn btn--ink" onClick={() => scrollToSection('projects')}>
               {t('hero.ctaProjects')} →
             </button>
-            <a className="btn" href={profile.resumeUrl} download>
+            <a className="btn" href={profile.resumeUrl[lang]} download>
               {t('hero.ctaResume')} ↓
             </a>
           </div>

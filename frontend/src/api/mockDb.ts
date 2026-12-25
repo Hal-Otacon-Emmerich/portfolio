@@ -15,7 +15,7 @@ export interface DbState {
 }
 
 // Увеличивайте версию, когда меняется mocks.ts: иначе браузер покажет старую сохранённую копию.
-const STORAGE_KEY = 'portfolio.mockdb.v2';
+const STORAGE_KEY = 'portfolio.mockdb.v3';
 
 const fromSeed = (): DbState =>
   structuredClone({

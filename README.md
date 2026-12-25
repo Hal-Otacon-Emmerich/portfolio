@@ -49,12 +49,14 @@ npm run build      # проверка типов + сборка в dist/
 2. В `frontend/.env` поставить `VITE_USE_MOCKS=false`.
    В dev-режиме Vite проксирует `/api` на `http://localhost:8000`.
    В проде задать `VITE_API_URL`, если API живёт на другом домене (и включить CORS).
+   Если API не отвечает 6 секунд или возвращает 5xx, сайт показывает копию из `mocks.ts`.
 
 ## Контент
 
 - Контент удобнее всего менять через админку: `http://localhost:5173/admin`.
 - Кнопка «Схема» на карточке появляется, если у проекта заполнена страница-схема (`detail` не `null`).
-- Резюме: положить файл в `frontend/public/resume.pdf`.
+- Резюме: загружается в админке («Профиль → Резюме»), отдельно на русском и английском.
+  `frontend/public/resume.pdf` — запасной файл для мок-режима и на случай, если API недоступен.
 - Язык определяется по браузеру (ru/uk/be/kk → русский, иначе английский), ручной выбор запоминается.
 
 ## Админ-панель
@@ -97,6 +99,7 @@ npm run build      # проверка типов + сборка в dist/
 | Метод | Путь | Тело | Ответ |
 | --- | --- | --- | --- |
 | GET / PUT | `/api/admin/profile` | `Profile` | `Profile` |
+| POST | `/api/admin/resume/{lang}` | `multipart/form-data`, поле `file` (PDF до 4 МБ) | `Profile`; `413`, `415` |
 | GET / POST | `/api/admin/projects` | `ProjectRecord` | `ProjectRecord[]` / `ProjectRecord`; `409`, если slug занят |
 | GET / PUT / DELETE | `/api/admin/projects/{slug}` | `ProjectRecord` | `ProjectRecord` / `204` |
 | PUT | `/api/admin/projects/order` | `{"ids": ["slug", ...]}` | `ProjectRecord[]` |

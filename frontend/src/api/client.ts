@@ -21,6 +21,8 @@ export interface RequestOptions {
   json?: unknown;
   /** Тело запроса как форма (нужно для OAuth2PasswordRequestForm в FastAPI). */
   form?: Record<string, string>;
+  /** Загрузка файлов (multipart/form-data). Content-Type с границей браузер поставит сам. */
+  formData?: FormData;
   /** JWT для заголовка Authorization: Bearer … */
   token?: string | null;
   signal?: AbortSignal;
@@ -51,6 +53,8 @@ export async function apiRequest<T>(method: Method, path: string, options: Reque
     body = JSON.stringify(options.json);
   } else if (options.form) {
     body = new URLSearchParams(options.form);
+  } else if (options.formData) {
+    body = options.formData;
   }
   if (options.token) headers.Authorization = `Bearer ${options.token}`;
 

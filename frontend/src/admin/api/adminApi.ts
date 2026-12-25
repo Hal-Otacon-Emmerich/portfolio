@@ -1,6 +1,6 @@
-import { ApiError, apiRequest, USE_MOCKS } from '../../api/client';
+import { ApiError, apiRequest, USE_MOCKS, type RequestOptions } from '../../api/client';
 import { delay, mockDb, type DbState } from '../../api/mockDb';
-import type { Experience, Profile, ProjectRecord, StackGroup } from '../../api/types';
+import type { Experience, Lang, Profile, ProjectRecord, StackGroup } from '../../api/types';
 import { session } from '../auth/session';
 
 /**
@@ -35,11 +35,11 @@ const enc = encodeURIComponent;
    Режим с бэкендом
    ========================================================= */
 
-async function authed<T>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: string, json?: unknown): Promise<T> {
+async function authed<T>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: string, body: Pick<RequestOptions, 'json' | 'formData'> = {}): Promise<T> {
   const current = session.get();
   if (!current) throw new ApiError('Сессия истекла, войдите снова', 401);
   try {
-    return await apiRequest<T>(method, path, { json, token: current.token });
+    return await apiRequest<T>(method, path, { ...body, token: current.token });
   } catch (err) {
     if (err instanceof ApiError && err.status === 401) session.clear('unauthorized');
     throw err;
@@ -51,10 +51,10 @@ function remoteCollection<T>(name: string): CollectionApi<T> {
   return {
     list: () => authed<T[]>('GET', base),
     get: (id) => authed<T>('GET', `${base}/${enc(id)}`),
-    create: (item) => authed<T>('POST', base, item),
-    update: (id, item) => authed<T>('PUT', `${base}/${enc(id)}`, item),
+    create: (item) => authed<T>('POST', base, { json: item }),
+    update: (id, item) => authed<T>('PUT', `${base}/${enc(id)}`, { json: item }),
     remove: (id) => authed<void>('DELETE', `${base}/${enc(id)}`),
-    reorder: (ids) => authed<T[]>('PUT', `${base}/order`, { ids }),
+    reorder: (ids) => authed<T[]>('PUT', `${base}/order`, { json: { ids } }),
   };
 }
 
@@ -193,12 +193,20 @@ export const adminApi = {
   },
 
   async updateProfile(profile: Profile): Promise<Profile> {
-    if (!USE_MOCKS) return authed<Profile>('PUT', '/api/admin/profile', profile);
+    if (!USE_MOCKS) return authed<Profile>('PUT', '/api/admin/profile', { json: profile });
     await mockGuard();
     mockDb.write((db) => {
       db.profile = profile;
     });
     return profile;
+  },
+
+  /** Загрузить PDF. Сервер сразу сохраняет ссылку в профиле и возвращает его целиком. */
+  async uploadResume(lang: Lang, file: File): Promise<Profile> {
+    if (USE_MOCKS) throw new ApiError('Загрузка файлов работает только с бэкендом (VITE_USE_MOCKS=false)', 503);
+    const formData = new FormData();
+    formData.append('file', file);
+    return authed<Profile>('POST', `/api/admin/resume/${lang}`, { formData });
   },
 
   projects: (USE_MOCKS
